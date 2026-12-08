@@ -7,13 +7,13 @@
 [![Target FPGA](https://img.shields.io/badge/FPGA-Lattice%20iCE40UP5K--SG48-0ea5e9?style=for-the-badge)](board/VSDSquadronFM_datasheet.pdf)
 [![DSP Usage](https://img.shields.io/badge/DSP%20Slices-0%20%2F%208%20(Zero%20DSPs)-10b981?style=for-the-badge)](docs/architecture.md)
 [![LUT Utilization](https://img.shields.io/badge/Logic%20Cells-3%2C219%20%2F%205%2C280%20(60%25)-6366f1?style=for-the-badge)](docs/architecture.md#6-resource-utilization-comparison-ice40-up5k-sg48)
-[![QAT Accuracy](https://img.shields.io/badge/MNIST%20QAT-99.66%25%20Val%20%7C%2097.77%25%20Test-14b8a6?style=for-the-badge)](docs/quantization_and_training.md)
-[![Weight Sparsity](https://img.shields.io/badge/Ternary%20Sparsity-57.85%25%20Zeros-f59e0b?style=for-the-badge)](docs/quantization_and_training.md#31-ternary-weight-sparsity-notebooksexportsexport_summaryjson)
+[![QAT Accuracy](https://img.shields.io/badge/MNIST%20QAT-99.66%25%20Val%20%7C%2097.69%25%20INT-14b8a6?style=for-the-badge)](docs/quantization_and_training.md)
+[![Weight Sparsity](https://img.shields.io/badge/Ternary%20Sparsity-57.85%25%20Zeros-f59e0b?style=for-the-badge)](docs/quantization_and_training.md)
 [![License](https://img.shields.io/badge/License-MIT-slate?style=for-the-badge)](LICENSE)
 
 <br/>
 
-[Architecture](docs/architecture.md) • [Memory & Datapath](docs/architecture.md#3-on-chip-memory-organization--ping-pong-datapath) • [UART Protocol](docs/uart_protocol.md) • [Hardware & Studio Setup](docs/hardware_setup.md) • [QAT & Exports](docs/quantization_and_training.md)
+[Architecture](docs/architecture.md) • [Memory & Datapath](docs/architecture.md#3-on-chip-memory-organization--ping-pong-datapath) • [UART Protocol](docs/uart_protocol.md) • [Training, Histograms & Criteria](docs/quantization_and_training.md) • [Hardware Setup](docs/hardware_setup.md)
 
 </div>
 
@@ -33,8 +33,8 @@
 | **Multiplierless Q31 Requantizer** | `tnn_requant_unified` uses an **18-cycle shift-and-add** (`L1: 25947218`, `L2: 223607021`, `>> 31`) + 1-cycle negative ReLU early-exit |
 | **Ping-Pong Activation EBRs** | Alternating EBR buffers (`Buf A: 784×8`, `Buf B: 256×8`) stream `L1 → L2 → L3` autonomously via `tnn_layer_sequencer` |
 | **Silicon Footprint & Timing** | **`3,219 / 5,280` LCs (`60%`)**, **`8 / 30` EBRs (`26%`)**, **`4 / 4` SPRAMs**, **`0 / 8` DSPs**, **`20.24 MHz`** `icetime` (`PASS @ 12 MHz`) |
-| **Framed UART Telemetry** | `115200 baud 8-N-1`, `CRC-16/CCITT-FALSE`, `CMD 0x02/0x03/0x06/0x05 → CMD 0x84` (`29 B`: class + `10× INT16` scores + `hw_status_flags`) |
-| **Interactive Host Studio** | [`gui/tnn_mac_gui.py`](gui/tnn_mac_gui.py): canvas drawing, MNIST CoM centering, UART control, and real-time `IN→L1→L2→OUT` live visualizer |
+| **Model & QAT Performance** | **Config E (`0.9, 0.9, 0.7`, Seed 789)**: `99.66%` Val, `97.77%` QAT Test, **`97.69%` bit-exact INT (`9,769/10,000`)**, `57.85%` sparsity |
+| **Framed UART & Live GUI** | `115200 8-N-1`, `CRC-16/CCITT-FALSE`, `CMD 0x84` (`29 B`) + [`gui/tnn_mac_gui.py`](gui/tnn_mac_gui.py) live `IN→L1→L2→OUT` visualizer |
 
 ---
 
@@ -57,11 +57,11 @@ flowchart LR
 
 ---
 
-## Visual Architecture & Telemetry
+## Visual Architecture & ML Optimization Gallery
 
 ### 1. Unified Memory Packing & 3-Layer Ping-Pong Datapath
 
-Four `SB_SPRAM256KA` banks store **all three layers simultaneously** using a unified `16-bit` word packing scheme (`L1 @ 0..6271`, `L2 @ 6272..7295`, `L3 @ 7296..7455` in Bank 0), leaving over half of SPRAM capacity free while eliminating external off-chip weight transfers during inference.
+Four `SB_SPRAM256KA` banks store **all three layers simultaneously** (`L1 @ 0..6271`, `L2 @ 6272..7295`, `L3 @ 7296..7455` in Bank 0), leaving over half of SPRAM capacity free while eliminating off-chip weight traffic during inference.
 
 <p align="center">
   <img src="docs/images/memory_and_datapath.png" alt="Unified Memory Packing and 3-Layer Compute Pipeline" width="100%" />
@@ -73,7 +73,7 @@ Four `SB_SPRAM256KA` banks store **all three layers simultaneously** using a uni
 
 ### 2. Framed Bidirectional UART Protocol (`CRC-16/CCITT-FALSE`)
 
-All host-to-FPGA parameter uploads (`CMD 0x02` weights, `CMD 0x03` biases, `CMD 0x06` pixels), inference triggers (`CMD 0x05`), and FPGA-to-host telemetry frames (`CMD 0x84`) share a bounded `64 B` max-payload packet envelope protected by `CRC-16/CCITT-FALSE` (`0x1021`, init `0xFFFF`).
+Host commands (`CMD 0x02` weights, `CMD 0x03` biases, `CMD 0x06` pixels, `CMD 0x05` start) and FPGA telemetry (`CMD 0x84`, `29 B` with class logits + sticky `hw_status_flags`) share a bounded `64 B` max-payload packet envelope protected by `CRC-16/CCITT-FALSE` (`0x1021`).
 
 <p align="center">
   <img src="docs/images/uart_protocol_frames.png" alt="UART Packet Format and Status Register" width="100%" />
@@ -83,15 +83,49 @@ All host-to-FPGA parameter uploads (`CMD 0x02` weights, `CMD 0x03` biases, `CMD 
 
 ---
 
-### 3. Adaptive-Threshold QAT & Silicon Resource Evolution
+### 3. Model Training Convergence & 7-Stage Optimization Iterations
 
-Training with higher pruning thresholds on the wide hidden layers (`Config E: tau = (0.9, 0.9, 0.7)`) achieved **`99.66%` validation accuracy** (`97.77%` full test evaluation) and **`57.85%` overall ternary sparsity** across `234,752` weights. Meanwhile, refactoring from the earlier single-layer Stage-11C engine (`board/BASELINE_REPORT.md`) to this unified 3-layer SoC **reduced LUT usage by 29%**, **halved EBR blocks (`18 → 8`)**, removed the sole DSP slice, and lifted static Fmax from **`11.46 MHz` to `20.24 MHz`**.
+Tracks training/validation cross-entropy loss (`Config A–E`), multi-seed reproducibility (`Seeds 123, 456, 789`), the `+8.1%` accuracy recovery from PTQ (`tau=0.25..1.25`) to Adaptive STE QAT, and the silicon LUT/BRAM/DSP co-design trajectory.
+
+<p align="center">
+  <img src="docs/images/model_training_optimization.png" alt="Model Training Convergence and Optimization Iterations" width="100%" />
+</p>
+
+---
+
+### 4. Weight Threshold Histograms & Hardware Activation Distributions
+
+Compares `FP32 Baseline` vs `Config-E Seed-789` latent weight histograms with explicit `±Delta` dead-zones (`tau = (0.9, 0.9, 0.7)` pruning **57.85%** of weights) alongside full `10,000`-image `t10k` UINT8 hardware activation distributions confirming **0.00% saturation clipping**.
+
+<p align="center">
+  <img src="docs/images/distributions_and_histograms.png" alt="Weight and Activation Histograms" width="100%" />
+</p>
+
+---
+
+### 5. Classification Confusion Matrix & Learned Ternary Weight Heatmaps
+
+Displays the full **`10 × 10` bit-exact FPGA integer confusion matrix (`97.69% = 9,769 / 10,000`)** alongside sampled **Layer-1 `28 × 28` ternary receptive fields** and the complete **Layer-3 `10 × 128` output classifier weight matrix**.
+
+<p align="center">
+  <img src="docs/images/heatmaps_and_confusion_matrix.png" alt="Confusion Matrix and Ternary Weight Heatmaps" width="100%" />
+</p>
+
+---
+
+### 6. Candidate Ablation Matrix & Best Suite Selection Criteria
+
+Summarizes how **Config E (`0.9, 0.9, 0.7`, Seed 789)** and the **Unified 0-DSP SoC** passed all seven production acceptance gates covering accuracy, sparsity, multi-seed variance, zero accumulator overflow, silicon footprint, and `12 MHz` timing margin.
+
+<p align="center">
+  <img src="docs/images/best_suite_criteria_matrix.png" alt="Candidate Ablation Matrix and Best Suite Selection Criteria" width="100%" />
+</p>
 
 <p align="center">
   <img src="docs/images/qat_training_and_sparsity.png" alt="QAT Validation Curves, Sparsity Breakdown, Accumulator Bounds, and FPGA Utilization" width="100%" />
 </p>
 
-→ Deep dive: [**QAT & Fixed-Point Export Report**](docs/quantization_and_training.md)
+→ Full metrics & tables: [**QAT, Histograms, Heatmaps & Selection Report**](docs/quantization_and_training.md)
 
 ---
 
@@ -110,7 +144,7 @@ Training with higher pruning thresholds on the wide hidden layers (`Config E: ta
 
 </details>
 
-→ Full setup, troubleshooting, and hand-drawn vs `t10k` testbench behavior: [**Hardware & Studio Setup Guide**](docs/hardware_setup.md)
+→ Full setup & troubleshooting: [**Hardware & Studio Setup Guide**](docs/hardware_setup.md)
 
 ---
 
@@ -177,7 +211,7 @@ tnn-mac-fpga-mnist/
 ├── constraints/
 │   └── VSDSquadronFM.pcf          # Pin assignments for iCE40UP5K-SG48
 ├── docs/                          # Modular Markdown documentation & generated visuals
-│   ├── images/                    # High-res architecture, memory, UART, and QAT charts
+│   ├── images/                    # 8 high-res architecture, histogram, heatmap & QAT charts
 │   ├── architecture.md
 │   ├── hardware_setup.md
 │   ├── quantization_and_training.md
