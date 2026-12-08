@@ -1,0 +1,22 @@
+# VSD Squadron FPGA Mini - TNN MAC accelerator
+# Device: iCE40UP5K-SG48ITR
+#
+# On-board RGB LED package pins are taken from the board reference PCF:
+# RGB0/red=39, RGB1/blue=40, RGB2/green=41.
+#
+# GPIO package pins 46,45,47,44 are candidate assignments from the
+# supplied package pinout. Confirm their physical header routing and
+# electrical compatibility against the board schematic before programming.
+
+# UART connection to external FT232RL (3.3 V logic; common GND)
+set_io uart_rx_pin 46
+set_io uart_tx_pin 45
+
+# Control inputs
+set_io rst 47
+set_io start 44
+
+# Dedicated on-board RGB LED outputs
+set_io led_red 39
+set_io led_blue 40
+set_io led_green 41

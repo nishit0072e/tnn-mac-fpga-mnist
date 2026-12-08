@@ -1,0 +1,144 @@
+
+icetime topological timing analysis report
+==========================================
+
+Report for critical path:
+-------------------------
+
+        lc40_13_28_5 (LogicCell40) [clk] -> lcout: 1.491 ns
+     1.491 ns net_52275 (accelerator_inst.words_per_neuron[0])
+        t11370 (LocalMux) I -> O: 1.099 ns
+        inmux_14_27_59870_59883 (InMux) I -> O: 0.662 ns
+        lc40_14_27_0 (LogicCell40) in1 -> carryout: 0.675 ns
+     3.928 ns t2270
+        lc40_14_27_1 (LogicCell40) carryin -> carryout: 0.278 ns
+     4.206 ns net_59887 ($auto$alumacc.cc:474:replace_alu$6528.C[2])
+        lc40_14_27_2 (LogicCell40) carryin -> carryout: 0.278 ns
+     4.484 ns net_59893 ($auto$alumacc.cc:474:replace_alu$6528.C[3])
+        lc40_14_27_3 (LogicCell40) carryin -> carryout: 0.278 ns
+     4.762 ns net_59899 ($auto$alumacc.cc:474:replace_alu$6528.C[4])
+        inmux_14_27_59899_59909 (InMux) I -> O: 0.662 ns
+        lc40_14_27_4 (LogicCell40) in3 -> lcout: 0.874 ns
+     6.298 ns net_55982 (accelerator_inst.engine_inst.last_word[4])
+        t12092 (LocalMux) I -> O: 1.099 ns
+        inmux_13_26_55916_55972 (InMux) I -> O: 0.662 ns
+        lc40_13_26_7 (LogicCell40) in1 -> lcout: 1.232 ns
+     9.292 ns net_52031 ($abc$42907$auto$alumacc.cc:474:replace_alu$6391.BB[4])
+        t11336 (LocalMux) I -> O: 1.099 ns
+        inmux_13_27_56026_56077 (InMux) I -> O: 0.662 ns
+        lc40_13_27_4 (LogicCell40) in1 -> carryout: 0.675 ns
+    11.729 ns t2078
+        lc40_13_27_5 (LogicCell40) carryin -> carryout: 0.278 ns
+    12.007 ns t2079
+        lc40_13_27_6 (LogicCell40) carryin -> carryout: 0.278 ns
+    12.285 ns net_56087 ($nextpnr_ICESTORM_LC_4$I3)
+        inmux_13_27_56087_56097 (InMux) I -> O: 0.662 ns
+        lc40_13_27_7 (LogicCell40) in3 -> lcout: 0.874 ns
+    13.821 ns net_52154 ($abc$42907$auto$alumacc.cc:491:replace_alu$6393[6])
+        odrv_13_27_52154_52050 (Odrv4) I -> O: 0.649 ns
+        t11360 (Span4Mux_v4) I -> O: 0.649 ns
+        t11359 (Span4Mux_h2) I -> O: 0.344 ns
+        t11358 (LocalMux) I -> O: 1.099 ns
+        inmux_15_20_62837_62893 (InMux) I -> O: 0.662 ns
+        lc40_15_20_7 (LogicCell40) in0 -> lcout: 1.285 ns
+    18.510 ns net_58954 ($abc$42907$techmap\accelerator_inst.engine_inst.$2\mem_rd_en[0:0]_new_)
+        t12643 (LocalMux) I -> O: 1.099 ns
+        inmux_15_19_62702_62748 (InMux) I -> O: 0.662 ns
+        t2588 (CascadeMux) I -> O: 0.000 ns
+        lc40_15_19_3 (LogicCell40) in2 -> lcout: 1.205 ns
+    21.477 ns net_58827 (accelerator_inst.engine_inst.mem_word_index[4])
+        odrv_15_19_58827_58962 (Odrv4) I -> O: 0.649 ns
+        t12594 (Span4Mux_h2) I -> O: 0.344 ns
+        t12593 (LocalMux) I -> O: 1.099 ns
+        inmux_12_19_51230_51243 (InMux) I -> O: 0.662 ns
+        lc40_12_19_1 (LogicCell40) in0 -> lcout: 1.285 ns
+    25.516 ns net_47333 ($abc$42907$auto$maccmap.cc:112:fulladd$12281[4])
+        odrv_12_19_47333_51071 (Odrv4) I -> O: 0.649 ns
+        t10248 (LocalMux) I -> O: 1.099 ns
+        inmux_13_17_54808_54842 (InMux) I -> O: 0.662 ns
+        t2214 (CascadeMux) I -> O: 0.000 ns
+        lc40_13_17_3 (LogicCell40) in2 -> carryout: 0.609 ns
+    28.536 ns net_54839 ($auto$maccmap.cc:240:synth$12283.C[6])
+        lc40_13_17_4 (LogicCell40) carryin -> carryout: 0.278 ns
+    28.814 ns net_54845 ($auto$maccmap.cc:240:synth$12283.C[7])
+        lc40_13_17_5 (LogicCell40) carryin -> carryout: 0.278 ns
+    29.092 ns net_54851 ($auto$maccmap.cc:240:synth$12283.C[8])
+        lc40_13_17_6 (LogicCell40) carryin -> carryout: 0.278 ns
+    29.370 ns net_54857 ($auto$maccmap.cc:240:synth$12283.C[9])
+        lc40_13_17_7 (LogicCell40) carryin -> carryout: 0.278 ns
+    29.649 ns net_54863 ($auto$maccmap.cc:240:synth$12283.C[10])
+        t2026 (ICE_CARRY_IN_MUX) carryinitin -> carryinitout: 0.556 ns
+        inmux_13_18_54907_54948 (InMux) I -> O: 0.662 ns
+        lc40_13_18_0 (LogicCell40) in3 -> lcout: 0.874 ns
+    31.741 ns net_51040 ($abc$42907$auto$maccmap.cc:245:synth$12284[10])
+        odrv_13_18_51040_54513 (Odrv12) I -> O: 1.232 ns
+        t10956 (LocalMux) I -> O: 1.099 ns
+        inmux_13_21_55308_55345 (InMux) I -> O: 0.662 ns
+        lc40_13_21_5 (LogicCell40) in1 -> lcout: 1.232 ns
+    35.966 ns net_51414 ($abc$42907$new_n3815_)
+        t11067 (LocalMux) I -> O: 1.099 ns
+        inmux_12_21_51479_51492 (InMux) I -> O: 0.662 ns
+        lc40_12_21_1 (LogicCell40) in3 -> lcout: 0.874 ns
+    38.602 ns net_47579 ($abc$42907$accelerator_inst.engine_inst.weight_memory_inst.bank_0.rd_addr[10]_new_inv_)
+        odrv_12_21_47579_43884 (Odrv4) I -> O: 0.649 ns
+        t10371 (Span4Mux_h0) I -> O: 0.252 ns
+        t10370 (LocalMux) I -> O: 1.099 ns
+        inmux_14_21_59117_59182 (InMux) I -> O: 0.662 ns
+        t2423 (CascadeMux) I -> O: 0.000 ns
+        lc40_14_21_6 (LogicCell40) in2 -> lcout: 1.205 ns
+    42.469 ns net_55246 ($abc$42907$techmap\accelerator_inst.engine_inst.weight_memory_inst.bank_1.$ternary$rtl/ternary_weight_bank.sv:37$1548_Y[10])
+        odrv_14_21_55246_55376 (Odrv4) I -> O: 0.649 ns
+        t11868 (Span4Mux_v4) I -> O: 0.649 ns
+        t11867 (Span4Mux_v4) I -> O: 0.649 ns
+        t11866 (Span4Mux_v4) I -> O: 0.649 ns
+        t11865 (Span4Mux_v4) I -> O: 0.649 ns
+        t11864 (Span4Mux_h4) I -> O: 0.543 ns
+        t11863 (Span4Mux_h4) I -> O: 0.543 ns
+        t11862 (Span4Mux_v3) I -> O: 0.583 ns
+        t11861 (LocalMux) I -> O: 1.099 ns
+        inmux_25_2_98726_98739 (InMux) I -> O: 0.662 ns
+    49.145 ns net_98739 ($abc$42907$techmap\accelerator_inst.engine_inst.weight_memory_inst.bank_1.$ternary$rtl/ternary_weight_bank.sv:37$1548_Y[10])
+        SPRAM_25_0_3 (SB_SPRAM256KA) ADDRESS[10] [setup]: 0.268 ns
+    49.412 ns net_98797 (accelerator_inst.engine_inst.weight_memory_inst.bank_data_1[9])
+
+Resolvable net names on path:
+     1.491 ns ..  3.252 ns accelerator_inst.words_per_neuron[0]
+     4.206 ns ..  4.206 ns $auto$alumacc.cc:474:replace_alu$6528.C[2]
+     4.484 ns ..  4.484 ns $auto$alumacc.cc:474:replace_alu$6528.C[3]
+     4.762 ns ..  5.424 ns $auto$alumacc.cc:474:replace_alu$6528.C[4]
+     6.298 ns ..  8.060 ns accelerator_inst.engine_inst.last_word[4]
+     9.292 ns .. 11.053 ns $abc$42907$auto$alumacc.cc:474:replace_alu$6391.BB[4]
+    12.285 ns .. 12.947 ns $nextpnr_ICESTORM_LC_4$I3
+    13.821 ns .. 17.225 ns $abc$42907$auto$alumacc.cc:491:replace_alu$6393[6]
+    18.510 ns .. 20.271 ns $abc$42907$techmap\accelerator_inst.engine_inst.$2\mem_rd_en[0:0]_new_
+    21.477 ns .. 24.232 ns accelerator_inst.engine_inst.mem_word_index[4]
+    25.516 ns .. 27.927 ns $abc$42907$auto$maccmap.cc:112:fulladd$12281[4]
+    28.536 ns .. 28.536 ns $auto$maccmap.cc:240:synth$12283.C[6]
+    28.814 ns .. 28.814 ns $auto$maccmap.cc:240:synth$12283.C[7]
+    29.092 ns .. 29.092 ns $auto$maccmap.cc:240:synth$12283.C[8]
+    29.370 ns .. 29.370 ns $auto$maccmap.cc:240:synth$12283.C[9]
+    29.649 ns .. 30.867 ns $auto$maccmap.cc:240:synth$12283.C[10]
+    31.741 ns .. 34.734 ns $abc$42907$auto$maccmap.cc:245:synth$12284[10]
+    35.966 ns .. 37.728 ns $abc$42907$new_n3815_
+    38.602 ns .. 41.264 ns $abc$42907$accelerator_inst.engine_inst.weight_memory_inst.bank_0.rd_addr[10]_new_inv_
+    42.469 ns .. 49.145 ns $abc$42907$techmap\accelerator_inst.engine_inst.weight_memory_inst.bank_1.$ternary$rtl/ternary_weight_bank.sv:37$1548_Y[10]
+             DATAOUT[0] -> accelerator_inst.engine_inst.weight_memory_inst.bank_data_1[0]
+            DATAOUT[10] -> accelerator_inst.engine_inst.weight_memory_inst.bank_data_1[10]
+            DATAOUT[11] -> accelerator_inst.engine_inst.weight_memory_inst.bank_data_1[11]
+            DATAOUT[12] -> accelerator_inst.engine_inst.weight_memory_inst.bank_data_1[12]
+            DATAOUT[13] -> accelerator_inst.engine_inst.weight_memory_inst.bank_data_1[13]
+            DATAOUT[14] -> accelerator_inst.engine_inst.weight_memory_inst.bank_data_1[14]
+            DATAOUT[15] -> accelerator_inst.engine_inst.weight_memory_inst.bank_data_1[15]
+             DATAOUT[1] -> accelerator_inst.engine_inst.weight_memory_inst.bank_data_1[1]
+             DATAOUT[2] -> accelerator_inst.engine_inst.weight_memory_inst.bank_data_1[2]
+             DATAOUT[3] -> accelerator_inst.engine_inst.weight_memory_inst.bank_data_1[3]
+             DATAOUT[4] -> accelerator_inst.engine_inst.weight_memory_inst.bank_data_1[4]
+             DATAOUT[5] -> accelerator_inst.engine_inst.weight_memory_inst.bank_data_1[5]
+             DATAOUT[6] -> accelerator_inst.engine_inst.weight_memory_inst.bank_data_1[6]
+             DATAOUT[7] -> accelerator_inst.engine_inst.weight_memory_inst.bank_data_1[7]
+             DATAOUT[8] -> accelerator_inst.engine_inst.weight_memory_inst.bank_data_1[8]
+             DATAOUT[9] -> accelerator_inst.engine_inst.weight_memory_inst.bank_data_1[9]
+
+Total number of logic levels: 23
+Total path delay: 49.41 ns (20.24 MHz)
+

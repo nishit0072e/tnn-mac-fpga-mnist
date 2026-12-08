@@ -1,0 +1,26 @@
+# Python environment & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Simulation artifacts
+*.vvp
+*.vcd
+*.fst
+*.lxt2
+sim/*.vvp
+sim/*.vcd
+
+# Large raw uncompressed MNIST IDX binaries (keep compressed .gz files)
+notebooks/datasets/MNIST/raw/*-ubyte
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

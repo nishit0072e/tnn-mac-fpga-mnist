@@ -1,0 +1,4 @@
+Layer,Bias min,Bias max,Max |bias|,Observed min,Observed max,Theoretical bound,Observed signed bits,Theoretical signed bits
+Layer 1,-36,46,46,-26575,21105,199966,16,19
+Layer 2,0,1,1,-1757,2445,65281,13,17
+Layer 3,0,0,0,-3477,3319,32640,13,16

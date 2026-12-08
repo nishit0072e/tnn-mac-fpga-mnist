@@ -1,0 +1,2 @@
+Configuration,Threshold Factors,Validation Accuracy (%),Test Accuracy (%),Test Loss,Overall Sparsity (%)
+E,"(0.9, 0.9, 0.7)",99.66,97.77,16.89657615966797,57.8508

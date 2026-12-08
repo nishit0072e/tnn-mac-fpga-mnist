@@ -1,0 +1,47 @@
+{
+    "model": "MNIST_TNN_QAT_E_seed789",
+    "architecture": "784-256-128-10",
+    "weight_encoding": {
+        "zero": "00",
+        "positive_one": "01",
+        "negative_one": "10",
+        "reserved": "11"
+    },
+    "activation_bits": 8,
+    "bias_bits": 32,
+    "accumulator_widths": "layer-specific theoretical bounds",
+    "requantization": {
+        "method": "Q31",
+        "shift": 31,
+        "rounding": "nearest, ties away from zero"
+    },
+    "layers": [
+        {
+            "name": "layer1",
+            "fan_in": 784,
+            "fan_out": 256,
+            "input_scale": 0.00392156862745098,
+            "output_scale": 0.32456290980392155,
+            "requant_multiplier": 25947218,
+            "accumulator_bits": 19
+        },
+        {
+            "name": "layer2",
+            "fan_in": 256,
+            "fan_out": 128,
+            "input_scale": 0.32456290980392155,
+            "output_scale": 3.1170467607843135,
+            "requant_multiplier": 223607021,
+            "accumulator_bits": 17
+        },
+        {
+            "name": "layer3",
+            "fan_in": 128,
+            "fan_out": 10,
+            "input_scale": 3.1170467607843135,
+            "output_scale": null,
+            "requant_multiplier": null,
+            "accumulator_bits": 16
+        }
+    ]
+}

@@ -1,0 +1,41 @@
+[
+    {
+        "layer": "layer1",
+        "shape": [
+            256,
+            784
+        ],
+        "weight_count": 200704,
+        "packed_bytes": 50176,
+        "bias_count": 256,
+        "zero_weights": 116513,
+        "positive_weights": 39742,
+        "negative_weights": 44449
+    },
+    {
+        "layer": "layer2",
+        "shape": [
+            128,
+            256
+        ],
+        "weight_count": 32768,
+        "packed_bytes": 8192,
+        "bias_count": 128,
+        "zero_weights": 18777,
+        "positive_weights": 8072,
+        "negative_weights": 5919
+    },
+    {
+        "layer": "layer3",
+        "shape": [
+            10,
+            128
+        ],
+        "weight_count": 1280,
+        "packed_bytes": 320,
+        "bias_count": 10,
+        "zero_weights": 520,
+        "positive_weights": 322,
+        "negative_weights": 438
+    }
+]
